@@ -3,7 +3,7 @@ This page provides a list of useful queries to examine your media library
 
  * get the space being used by each mediafile 
 ```sql
-SELECT name, size FROM (
+SELECT name, pg_size_pretty(size) AS item_size FROM (
     SELECT name, json_extract_path_text(metadata, 'stream_size_bytes') as size FROM media
 ) AS media_data
 WHERE size IS NOT NULL;
