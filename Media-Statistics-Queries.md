@@ -6,7 +6,8 @@ This page provides a list of useful queries to examine your media library
 SELECT name, pg_size_pretty(size::bigint) AS item_size FROM (
     SELECT name, json_extract_path_text(metadata, 'stream_size_bytes') as size FROM media
 ) AS media_data
-WHERE size IS NOT NULL;
+WHERE size IS NOT NULL
+ORDER BY size::bigint DESC;
 ```
  * get total space used by each of your media libraries
 ```sql
