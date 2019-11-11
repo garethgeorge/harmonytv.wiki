@@ -1,6 +1,14 @@
 # Media Statistics Queries
 This page provides a list of useful queries to examine your media library
 
+ * check server usage statistics
+```sql
+SELECT users.username, media.name 
+FROM user_resume_watching 
+JOIN media ON media.mediaid = user_resume_watching.mediaid 
+JOIN users ON users.userid = user_resume_watching.userid 
+ORDER BY last_played DESC;
+```
  * get the space being used by each mediafile 
 ```sql
 SELECT name, pg_size_pretty(size::bigint) AS item_size FROM (
