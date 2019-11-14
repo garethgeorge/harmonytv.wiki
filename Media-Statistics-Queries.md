@@ -3,7 +3,7 @@ This page provides a list of useful queries to examine your media library
 
  * check server usage statistics
 ```sql
-SELECT users.username, media.name 
+SELECT users.username, media.name, user_resume_watching.last_played
 FROM user_resume_watching 
 JOIN media ON media.mediaid = user_resume_watching.mediaid 
 JOIN users ON users.userid = user_resume_watching.userid 
